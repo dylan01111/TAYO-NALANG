@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tayo nalang kaya? hahaha</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #b4b3b3;
+    overflow: hidden;
+}
+
+.wrapper {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+}
+
+h2 {
+    font-size: 2.5em;
+    color: #e94d58;
+}
+
+.gif {
+    width: 200px;
+    margin-top: 20px;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.btn-group {
+    margin-top: 40px;
+}
+
+button {
+    position: absolute;
+    width: 150px;
+    height: 40px;
+    border-radius: 30px;
+    border: 2px solid #e94d58;
+    cursor: pointer;
+}
+
+.yes-btn {
+    left: 40%;
+    background: #bd9d9f;
+}
+
+.no-btn {
+    right: 40%;
+    background: #946b6b;
+    color: #e94d58;
+}
+
+/* 💘 HEARTS */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* 🎉 CONFETTI */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: red;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="wrapper">
+    <h2 class="question">Can you be mine Francine?</h2>
+
+    <img class="gif" src="https://c.tenor.com/0AUShZgWlM4AAAAC/adorable-cute.gif">
+
+    <div class="btn-group">
+        <button class="yes-btn">Yes</button>
+        <button class="no-btn">No</button>
+    </div>
+</div>
+
+<audio id="loveSong" src="ako nalang.mp3"></audio>
+
+<script>
+const question = document.querySelector(".question");
+const gif = document.querySelector(".gif");
+const yesBtn = document.querySelector(".yes-btn");
+const noBtn = document.querySelector(".no-btn");
+const music = document.getElementById("loveSong");
+
+// 🎬 GIF LIST (3 GIFS)
+const gifs = [
+    "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif",
+    "https://media.tenor.com/Vx-Fmk3G7McAAAAM/cute.gif",
+    "https://media1.tenor.com/images/f40ee5e75fecfd43797ca5805021dd3f/tenor.gif?itemid=16841536"
+];
+
+let currentGif = 0;
+let interval;
+
+// 🎞️ FADE FUNCTION
+function changeGifWithFade() {
+    gif.style.opacity = 0;
+
+    setTimeout(() => {
+        currentGif = (currentGif + 1) % gifs.length;
+        gif.src = gifs[currentGif];
+        gif.style.opacity = 1;
+    }, 500);
+}
+
+// 💘 HEARTS
+function createHearts() {
+    for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💘";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+
+// 🎉 CONFETTI
+function createConfetti() {
+    for (let i = 0; i < 70; i++) {
+        const conf = document.createElement("div");
+        conf.classList.add("confetti");
+
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        conf.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3000);
+    }
+}
+
+// 💖 YES BUTTON
+yesBtn.addEventListener("click", () => {
+    question.innerHTML = "AYIEE ILOVEYOU BABY!😘";
+
+    // 🎵 PLAY MUSIC
+    music.currentTime = 0;
+    music.play();
+
+    // 🎉 EFFECTS
+    createHearts();
+    createConfetti();
+
+    // 🎬 START GIF LOOP
+    if (!interval) {
+        interval = setInterval(changeGifWithFade, 2000);
+    }
+});
+
+// 🏃 NO BUTTON ESCAPE
+noBtn.addEventListener("mouseover", () => {
+    const rect = noBtn.getBoundingClientRect();
+
+    const x = Math.random() * (window.innerWidth - rect.width);
+    const y = Math.random() * (window.innerHeight - rect.height);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
